@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Ratul DesignHub — High-CTR Thumbnail Designer</title>
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: #111827;
+            --accent-color: #38bdf8;
+            --accent-glow: rgba(56, 189, 248, 0.35);
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px 0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        .profile-wrapper {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 4px solid var(--accent-color);
+            box-shadow: 0 0 25px var(--accent-glow);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.08);
+            box-shadow: 0 0 35px var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            color: var(--accent-color);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: var(--text-sub);
+            margin-top: 8px;
+        }
+
+        .badge {
+            background: #0284c7;
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 15px;
+            font-weight: bold;
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        section {
+            margin: 50px 0;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        /* 3-Row Infinite Marquee Slider */
+        .marquee-wrapper {
+            width: 100vw;
+            position: relative;
+            left: 50%;
+            right: 50%;
+            margin-left: -50vw;
+            margin-right: -50vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            gap: 15px;
+        }
+
+        .track-left {
+            animation: scrollLeft 25s linear infinite;
+        }
+
+        .track-right {
+            animation: scrollRight 25s linear infinite;
+        }
+
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollLeft {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        @keyframes scrollRight {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+
+        .portfolio-card {
+            width: 300px;
+            flex-shrink: 0;
+            position: relative;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid #1e293b;
+            cursor: pointer;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .portfolio-card .img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            overflow: hidden;
+        }
+
+        .portfolio-card img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .portfolio-card:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-color);
+            box-shadow: 0 8px 25px var(--accent-glow);
+        }
+
+        .portfolio-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.92);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 10px;
+            box-shadow: 0 0 30px var(--accent-color);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #1e293b;
+        }
+
+        .skill-card h3 {
+            margin-bottom: 10px;
+            color: var(--accent-color);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .price-card {
+            background: var(--card-bg);
+            border: 1px solid #1e293b;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .price-card.popular {
+            border: 2px solid var(--accent-color);
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        .price-card .price {
+            font-size: 2.2rem;
+            color: var(--accent-color);
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .price-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .price-card ul li {
+            margin-bottom: 8px;
+            color: var(--text-sub);
+        }
+
+        .contact-section {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #1e293b;
+        }
+
+        .contact-links a {
+            color: var(--accent-color);
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--accent-color);
+            color: #0f172a;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="profile-wrapper">
+            <img src="profile.jpg" alt="MD Ratul Profile Picture" class="profile-pic">
+        </div>
+        <h1>MD Ratul DesignHub</h1>
+        <p>Graphic Designer | High-CTR Thumbnail Specialist</p>
+        <p style="color: #cbd5e1; margin-top: 5px;">Helping YouTubers get more clicks 🚀</p>
+        <div class="badge">Worked With 20+ Clients</div>
+    </header>
+
+    <section>
+        <h2>Featured Thumbnails</h2>
+        <div class="marquee-wrapper">
+            
+            <!-- LINE 1: Right to Left -->
+            <div class="marquee-track track-left">
+                <div class="portfolio-card" onclick="openLightbox('etsy.jpg')"><div class="img-wrapper"><img src="etsy.jpg" alt="Etsy Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('idea.jpg')"><div class="img-wrapper"><img src="idea.jpg" alt="Idea Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('indiya.jpg')"><div class="img-wrapper"><img src="indiya.jpg" alt="India Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('linding.jpg')"><div class="img-wrapper"><img src="linding.jpg" alt="Landing Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('photoshop-design-th.jpg')"><div class="img-wrapper"><img src="photoshop-design-th.jpg" alt="Photoshop Design"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('th_2.png')"><div class="img-wrapper"><img src="th_2.png" alt="Mountain Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('untitled-1.jpg')"><div class="img-wrapper"><img src="untitled-1.jpg" alt="Stop Losing Sales"></div></div>
+
+                <!-- Continuous Loop Set -->
+                <div class="portfolio-card" onclick="openLightbox('etsy.jpg')"><div class="img-wrapper"><img src="etsy.jpg" alt="Etsy Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('idea.jpg')"><div class="img-wrapper"><img src="idea.jpg" alt="Idea Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('indiya.jpg')"><div class="img-wrapper"><img src="indiya.jpg" alt="India Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('linding.jpg')"><div class="img-wrapper"><img src="linding.jpg" alt="Landing Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('photoshop-design-th.jpg')"><div class="img-wrapper"><img src="photoshop-design-th.jpg" alt="Photoshop Design"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('th_2.png')"><div class="img-wrapper"><img src="th_2.png" alt="Mountain Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('untitled-1.jpg')"><div class="img-wrapper"><img src="untitled-1.jpg" alt="Stop Losing Sales"></div></div>
+            </div>
+
+            <!-- LINE 2: Left to Right -->
+            <div class="marquee-track track-right">
+                <div class="portfolio-card" onclick="openLightbox('vologe.jpg')"><div class="img-wrapper"><img src="vologe.jpg" alt="VIP Cruise"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('youtube.jpg')"><div class="img-wrapper"><img src="youtube.jpg" alt="YouTube Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('11111_2.jpg')"><div class="img-wrapper"><img src="11111_2.jpg" alt="Room Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('th_2.png')"><div class="img-wrapper"><img src="th_2.png" alt="Mountain Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('photoshop-design-th.jpg')"><div class="img-wrapper"><img src="photoshop-design-th.jpg" alt="Photoshop Design"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('untitled-1.jpg')"><div class="img-wrapper"><img src="untitled-1.jpg" alt="Stop Losing Sales"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('etsy.jpg')"><div class="img-wrapper"><img src="etsy.jpg" alt="Etsy Thumbnail"></div></div>
+
+                <!-- Continuous Loop Set -->
+                <div class="portfolio-card" onclick="openLightbox('vologe.jpg')"><div class="img-wrapper"><img src="vologe.jpg" alt="VIP Cruise"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('youtube.jpg')"><div class="img-wrapper"><img src="youtube.jpg" alt="YouTube Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('11111_2.jpg')"><div class="img-wrapper"><img src="11111_2.jpg" alt="Room Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('th_2.png')"><div class="img-wrapper"><img src="th_2.png" alt="Mountain Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('photoshop-design-th.jpg')"><div class="img-wrapper"><img src="photoshop-design-th.jpg" alt="Photoshop Design"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('untitled-1.jpg')"><div class="img-wrapper"><img src="untitled-1.jpg" alt="Stop Losing Sales"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('etsy.jpg')"><div class="img-wrapper"><img src="etsy.jpg" alt="Etsy Thumbnail"></div></div>
+            </div>
+
+            <!-- LINE 3: Right to Left -->
+            <div class="marquee-track track-left">
+                <div class="portfolio-card" onclick="openLightbox('11111_2.jpg')"><div class="img-wrapper"><img src="11111_2.jpg" alt="Room Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('linding.jpg')"><div class="img-wrapper"><img src="linding.jpg" alt="Landing Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('indiya.jpg')"><div class="img-wrapper"><img src="indiya.jpg" alt="India Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('idea.jpg')"><div class="img-wrapper"><img src="idea.jpg" alt="Idea Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('vologe.jpg')"><div class="img-wrapper"><img src="vologe.jpg" alt="VIP Cruise"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('youtube.jpg')"><div class="img-wrapper"><img src="youtube.jpg" alt="YouTube Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('th_2.png')"><div class="img-wrapper"><img src="th_2.png" alt="Mountain Tour"></div></div>
+
+                <!-- Continuous Loop Set -->
+                <div class="portfolio-card" onclick="openLightbox('11111_2.jpg')"><div class="img-wrapper"><img src="11111_2.jpg" alt="Room Tour"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('linding.jpg')"><div class="img-wrapper"><img src="linding.jpg" alt="Landing Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('indiya.jpg')"><div class="img-wrapper"><img src="indiya.jpg" alt="India Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('idea.jpg')"><div class="img-wrapper"><img src="idea.jpg" alt="Idea Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('vologe.jpg')"><div class="img-wrapper"><img src="vologe.jpg" alt="VIP Cruise"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('youtube.jpg')"><div class="img-wrapper"><img src="youtube.jpg" alt="YouTube Thumbnail"></div></div>
+                <div class="portfolio-card" onclick="openLightbox('th_2.png')"><div class="img-wrapper"><img src="th_2.png" alt="Mountain Tour"></div></div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Popup Preview">
+    </div>
+
+    <section class="container">
+        <h2>Tools & Software Skills</h2>
+        <div class="skills-container">
+            <div class="skill-card"><h3>Adobe Photoshop</h3><p>95% Proficiency</p></div>
+            <div class="skill-card"><h3>Adobe Illustrator</h3><p>99% Proficiency</p></div>
+            <div class="skill-card"><h3>Blender</h3><p>99% Proficiency</p></div>
+            <div class="skill-card"><h3>Adobe Lightroom</h3><p>99% Proficiency</p></div>
+        </div>
+    </section>
+
+    <section class="container">
+        <h2>Pricing Packages</h2>
+        <div class="pricing-grid">
+            <div class="price-card">
+                <h3>Basic Pack</h3>
+                <div class="price">$20</div>
+                <ul><li>✔ 1 High-CTR Thumbnail</li><li>✔ 24-48 Hours Delivery</li><li>✔ Unlimited Revisions</li></ul>
+                <a href="https://wa.me/8801701320269" class="btn">Order Now</a>
+            </div>
+            <div class="price-card popular">
+                <h3>Standard Pack</h3>
+                <div class="price">$50</div>
+                <ul><li>✔ 3 High-CTR Thumbnails</li><li>✔ 2-3 Days Delivery</li><li>✔ Source File Included (PSD)</li></ul>
+                <a href="https://wa.me/8801701320269" class="btn">Order Now</a>
+            </div>
+            <div class="price-card">
+                <h3>Pro Pack</h3>
+                <div class="price">$90</div>
+                <ul><li>✔ 6 High-CTR Thumbnails</li><li>✔ Priority Delivery</li><li>✔ Source Files Included (PSD)</li></ul>
+                <a href="https://wa.me/8801701320269" class="btn">Order Now</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container contact-section">
+        <h2>Get In Touch</h2>
+        <p>Email: <strong>ratulislam0987r@gmail.com</strong> | WhatsApp: <strong>01701320269</strong></p>
+        <br>
+        <div class="contact-links">
+            <a href="https://wa.me/8801701320269" target="_blank">WhatsApp</a> | 
+            <a href="https://instagram.com/mdratul123456" target="_blank">Instagram</a> | 
+            <a href="https://www.linkedin.com/in/md-ratul-designhub-748b7b337/" target="_blank">LinkedIn</a>
+        </div>
+    </section>
+</div>
+
+<script>
+    function openLightbox(src) {
+        document.getElementById('lightbox-img').src = src;
+        document.getElementById('lightbox').style.display = 'flex';
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
